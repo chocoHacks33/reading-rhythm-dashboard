@@ -18,10 +18,15 @@ function progressPercent(book) {
   return Math.round(Math.min(Math.max(currentPage / book.totalPages, 0), 1) * 100);
 }
 
+function nonnegativeNumber(value) {
+  const number = Number(value);
+  return Number.isFinite(number) ? Math.max(0, number) : 0;
+}
+
 function summarizeSessions(sessions) {
   const safeSessions = Array.isArray(sessions) ? sessions : [];
-  const pages = safeSessions.reduce((total, session) => total + Math.max(Number(session.pages) || 0, 0), 0);
-  const minutes = safeSessions.reduce((total, session) => total + Math.max(Number(session.minutes) || 0, 0), 0);
+  const pages = safeSessions.reduce((total, session) => total + nonnegativeNumber(session.pages), 0);
+  const minutes = safeSessions.reduce((total, session) => total + nonnegativeNumber(session.minutes), 0);
   return {
     sessions: safeSessions.length,
     pages,
@@ -31,7 +36,7 @@ function summarizeSessions(sessions) {
 }
 
 function formatMinutes(minutes) {
-  const safeMinutes = Math.max(Math.round(Number(minutes) || 0), 0);
+  const safeMinutes = Math.round(nonnegativeNumber(minutes));
   const hours = Math.floor(safeMinutes / 60);
   const remainder = safeMinutes % 60;
   if (!hours) return `${remainder}m`;
@@ -114,7 +119,7 @@ function renderSessions(sessions) {
       dateCell,
       bookCell,
       createElement("td", "", session.genre),
-      createElement("td", "", String(session.pages)),
+      createElement("td", "", String(nonnegativeNumber(session.pages))),
       createElement("td", "", formatMinutes(session.minutes)),
     );
     body.append(row);
