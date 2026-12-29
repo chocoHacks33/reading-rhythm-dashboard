@@ -39,9 +39,13 @@ function formatMinutes(minutes) {
 }
 
 function formatDate(dateValue) {
-  const date = new Date(`${dateValue}T12:00:00`);
-  if (Number.isNaN(date.getTime())) return "Unknown date";
-  return new Intl.DateTimeFormat("en-SG", { day: "numeric", month: "short" }).format(date);
+  const date = new Date(`${dateValue}T00:00:00Z`);
+  if (!Number.isFinite(date.getTime()) || date.toISOString().slice(0, 10) !== dateValue) {
+    return "Unknown date";
+  }
+  return new Intl.DateTimeFormat("en-SG", {
+    day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+  }).format(date);
 }
 
 function createElement(tagName, className, text) {
