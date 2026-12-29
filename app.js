@@ -99,6 +99,14 @@ function renderCurrentReads(books) {
   });
 }
 
+function sessionCaption(sessions) {
+  const dates = new Set(sessions.map(session => session.date).filter(Boolean));
+  const count = sessions.length;
+  const label = count + (count === 1 ? " session logged" : " sessions logged");
+  if (!dates.size) return label;
+  return label + " on " + dates.size + (dates.size === 1 ? " day" : " days");
+}
+
 function renderSessions(sessions) {
   const body = document.querySelector("#session-rows");
   const count = document.querySelector("#session-count");
@@ -119,7 +127,7 @@ function renderSessions(sessions) {
     );
     body.append(row);
   });
-  if (count) count.textContent = `${sessions.length} sessions logged`;
+  if (count) count.textContent = sessionCaption(sessions);
 }
 
 function initDashboard() {
@@ -134,6 +142,7 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined") {
   module.exports = {
+    sessionCaption,
     currentReads,
     readingSessions,
     progressPercent,
