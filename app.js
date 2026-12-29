@@ -15,7 +15,8 @@ const readingSessions = [
 function progressPercent(book) {
   if (!book || !Number.isFinite(book.totalPages) || book.totalPages <= 0) return 0;
   const currentPage = Number.isFinite(book.currentPage) ? book.currentPage : 0;
-  return Math.round(Math.min(Math.max(currentPage / book.totalPages, 0), 1) * 100);
+  if (currentPage >= book.totalPages) return 100;
+  return Math.min(99, Math.round(Math.max(currentPage, 0) / book.totalPages * 100));
 }
 
 function summarizeSessions(sessions) {
