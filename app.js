@@ -70,6 +70,14 @@ function renderSummary(sessions) {
   });
 }
 
+function remainingLabel({ currentPage, totalPages }) {
+  if (!Number.isFinite(totalPages) || totalPages <= 0) return "Length unknown";
+  if (!Number.isFinite(currentPage)) return "Progress unknown";
+  const left = totalPages - Math.max(0, currentPage);
+  if (left <= 0) return "Finished";
+  return left + (left === 1 ? " page left" : " pages left");
+}
+
 function renderCurrentReads(books) {
   const container = document.querySelector("#current-reads");
   if (!container) return;
@@ -94,7 +102,7 @@ function renderCurrentReads(books) {
     bar.style.width = `${percent}%`;
     track.append(bar);
 
-    card.append(meta, track);
+    card.append(meta, track, createElement("p", "book-author", remainingLabel(book)));
     container.append(card);
   });
 }
@@ -134,6 +142,7 @@ if (typeof document !== "undefined") {
 
 if (typeof module !== "undefined") {
   module.exports = {
+    remainingLabel,
     currentReads,
     readingSessions,
     progressPercent,
